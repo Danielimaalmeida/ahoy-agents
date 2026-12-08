@@ -50,9 +50,7 @@ questions. This file covers only what is specific to implementation.
    `src/app/shared` or a new app component. If a Density component does not
    behave as it should (for example a bug), do not try to fix it.
 3. When the dispatch says the story has a design, follow its design
-   instruction: it says where the spec is and the order to use it, the frame
-   images first for the layout, then `density.md` for the Density component,
-   variant and token of each part, then the node trees for the exact values.
+   instruction, which says where the spec is: use it in the order it gives.
    Do not call Figma: the spec is the design. What this team adds: for what
    `density.md` does not cover, look at how this repository already uses that
    Density component, then at the Density package in `node_modules`; map every
