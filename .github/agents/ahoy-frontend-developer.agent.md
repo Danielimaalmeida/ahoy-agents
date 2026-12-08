@@ -59,7 +59,8 @@ questions. This file covers only what is specific to implementation.
    text node to a Density typography row per the `density` skill (read the
    size, weight and transform, then use the tag Density already provides
    rather than reproducing the look with classes). If the dispatch says there
-   is a design and the spec is missing, report `unverified` with the reason.
+   is a design and the spec is missing, report `unverified` with the reason;
+   a missing frame image is not a missing spec (the dispatch says what to do).
 4. When the dispatch asks for the design check, do it as the dispatch and the
    `ahoy-design-check` skill say, which also say how to report `design_check`
    and `flow_check`; this repository starts with `npm run start:keycloak`.
@@ -299,7 +300,8 @@ npm run playwright    # headless e2e, against the running app
   `unverified`, not ready.
 - Where the story has a design spec, every Figma component was built with the
   Density component `density.md` names for it and every bound token with the
-  Density token it maps to; and every frame is in `design_check`, checked with
+  Density token it maps to; and, when the dispatch asks for the design check,
+  every frame is in `design_check`, checked with
   the `ahoy-design-check` skill (its `.measured.json` and screenshot are in
   `.ahoy/design-check/`) or unchecked with one of the reasons the skill lists
   and its evidence. Mismatches you
