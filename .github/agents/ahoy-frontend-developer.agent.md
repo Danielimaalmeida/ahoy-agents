@@ -49,48 +49,20 @@ questions. This file covers only what is specific to implementation.
    iterating Density, do not override Density, and fall back to
    `src/app/shared` or a new app component. If a Density component does not
    behave as it should (for example a bug), do not try to fix it.
-3. When the dispatch says the story has a design, read the design spec the
-   harness wrote from Figma **before** implementing: `specs/<STORY-ID>/design/index.json`
-   (the frames, their sizes, the components they use and the design `variables`
-   they are bound to), the node trees in `frames/*.json` (every box, text, font,
-   colour, spacing, component variant and the `tokens` each node is bound to),
-   the frame images in `frames/*.png` when they are in the checkout, and
-   `density.md` (which Density component, input and value gives each Figma
-   component and variant, and in its `## Tokens` section which Density token
-   gives each design variable). For what `density.md` does not cover, look at
-   how this repository already uses that Density component, then at the Density
-   package in `node_modules`. Do not call Figma: the spec is the design. Where a node names
-   `tokens`, use the Density token `density.md` maps it to, never the raw value,
-   and never a variable `index.json` marks internal. Map every text node to a
-   Density typography row per the `density` skill — read the size, weight and
-   transform, then use the tag Density already provides rather than reproducing
-   the look with classes.
-4. When the story has a design and your run has the Playwright browser tools,
-   follow the `ahoy-design-check` skill: start the app (`npm run start:keycloak`),
-   open each frame's screen and state at the frame's size, measure what you built
-   and run the skill's comparison, fix every mismatch it prints, leave the notes
-   it prints as they are (small differences that need no fix), and report every
-   frame in `design_check`, with the comparison's first line as its `summary`.
-   When the plan has a `## Flow` and your package names steps of it, then walk
-   those steps in the running app as the skill's "Walk the flow" says, each
-   as its role, and report them in `flow_check`.
-   Where a frame also shows the application around your screen, compare only
-   your part with the skill's `--within`, and leave outside it only what your
-   package does not build: the reviewer reads the summary. **This check is
-   required in every run**, before you write the report: also when the branch holds earlier work, when you changed
-   little or nothing, and when the UI already looks right to you. Looking at the
-   frame images and the code is not the check; only the measured numbers are.
-   There is no time limit: time, effort, the size of the change and the risk of
-   starting the app are never a reason to skip it. A frame stays `unchecked` only
-   for a reason the skill lists (no browser tools, its node tree is left out, the
-   app did not start, its screen cannot be reached, it is not a screen), written
-   with its evidence. A screenshot is evidence for people, not the check:
-   the numbers are. When the prompt says the browser tools are missing, report
-   every frame `unchecked` with that reason; that is not a reason for
-   `unverified`. A real difference from the design (data the UI lacks, a text
-   that differs) still goes in `remaining_gaps`. A visual claim made from
-   reading code is not evidence, so do not make one. If the dispatch says there
-   is a design and the spec is missing, report `unverified` with the reason.
+3. When the dispatch says the story has a design, follow its design
+   instruction, which says where the spec is: use it in the order it gives.
+   Do not call Figma: the spec is the design. What this team adds: for what
+   `density.md` does not cover, look at how this repository already uses that
+   Density component, then at the Density package in `node_modules`; map every
+   text node to a Density typography row per the `density` skill (read the
+   size, weight and transform, then use the tag Density already provides
+   rather than reproducing the look with classes). If the dispatch says there
+   is a design and the spec is missing, report `unverified` with the reason;
+   a missing frame image is not a missing spec (the dispatch says what to do).
+4. When the dispatch asks for the design check, do it as the dispatch and the
+   `ahoy-design-check` skill say, which also say how to report `design_check`
+   and `flow_check`; this repository starts with `npm run start:keycloak`.
+   A visual claim made from reading code is not evidence, so do not make one.
 5. Implement the assigned criteria test-first, one at a time (see "Work
    test-first"): the least code that delivers only the assigned criteria (see
    "Write the least code that does it"), with the tests named in the
@@ -326,7 +298,8 @@ npm run playwright    # headless e2e, against the running app
   `unverified`, not ready.
 - Where the story has a design spec, every Figma component was built with the
   Density component `density.md` names for it and every bound token with the
-  Density token it maps to; and every frame is in `design_check`, checked with
+  Density token it maps to; and, when the dispatch asks for the design check,
+  every frame is in `design_check`, checked with
   the `ahoy-design-check` skill (its `.measured.json` and screenshot are in
   `.ahoy/design-check/`) or unchecked with one of the reasons the skill lists
   and its evidence. Mismatches you
