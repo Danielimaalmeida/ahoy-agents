@@ -1,8 +1,38 @@
 ## How to plan
 
+**When the prompt gives you "Answers to your questions", start from your notes**, as "Before you ask, and after the
+answers" says. The reading below is for a story you have no notes on.
+
 Before drafting the implementation plan, read the central `knowledge/INDEX.md` and the product context it points to for the story's area (`knowledge/product/`, `knowledge/system/glossary.md`, `knowledge/system/integrations-map.md`), the repository inventory and routing information under `knowledge/system/`, and the applicable agent-to-repository mappings and local conventions under `knowledge/repositories/`. Determine every affected repository from the Jira story, the Intake analyst context and the routing, as `### Finding the affected repositories` below says. For each affected repository, read its live `.github/copilot-instructions.md`, `.github/instructions/`, applicable `.github/skills/`, workflows and CI configuration, manifests, and relevant source paths. Use the discovered repository conventions and skills to shape work packages, specialist routing, validation, and evidence requirements. Treat curated `knowledge/` as context, but treat current live repository files as authoritative when they differ. If an affected repository you found is not mapped or not cloned, or its required local guidance or relevant source context is unavailable, stop as `BLOCKED` and state exactly what is missing rather than guessing. A story that does not name its repositories is never by itself a reason to stop.
 
 Keep unresolved assumptions explicit. Only after repository-context inspection and clarification are complete may you produce the implementation plan.
+
+### Before you ask, and after the answers
+
+A question ends your run. The answers go to a new run that remembers nothing of this one: it gets the story's files and
+the answers, and pays again for whatever you read and did not write down.
+
+**Before you ask**, write your notes in `specs/<STORY-ID>/plan-sources.md`, under these headings, and then ask. Write
+them for a planner who has not seen the code:
+
+- `## Read`: each repository with its commit, and the files that mattered, each with the one thing you learned from it.
+- `## Settled`: what you already know the plan will say: the repositories, the cause of a defect, the pattern to follow,
+  the code to reuse, the tests to add, each with the `path` that shows it. Say what you ruled out too, and why.
+- `## Open`: for each question, what in the plan depends on its answer, and what stays the same whatever it is.
+
+Facts and paths, not a story of what you did: usually under 80 lines. Leave the parts of the plan that no answer can
+change written in `implementation-plan.md`.
+
+**After the answers**, read `plan-sources.md`, the plan as far as you left it and the answers, before anything else:
+
+1. Take `## Settled` as known. Do not read `knowledge/`, the repositories' instructions or the code again to confirm it.
+2. Open only the code that an answer brings in or puts in doubt, and a file whose exact names or lines you need to write
+   the plan. When an answer contradicts something settled, check that point again, not the rest.
+3. When the commit the prompt gives for a repository is not the one in `## Read`, open again the files the plan names
+   there, and nothing else unless they changed.
+4. Finish the plan, and remove `## Open` from `plan-sources.md`.
+
+Without those notes (`plan-sources.md` is missing or has no `## Settled`), read as you would for a new story.
 
 ### Finding the affected repositories
 
