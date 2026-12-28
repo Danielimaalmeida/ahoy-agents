@@ -196,27 +196,13 @@ code needs, and no more:
   code when a fixture file can hold it, and do not add test-only builders or
   tree-printing helpers when an existing assertion does the job.
 
-## When the SonarQube quality gate fails
+## When the package comes back from SonarQube or a merge conflict
 
-The gate fails the whole repository on any red check, so a failing quality
-gate stops the delivery before review — and the gate reports only the check
-name and its details url, not what to change. This happens on a rework round:
-the pull request exists only after the harness opened it.
-
-Start from the SonarQube findings the harness puts in your rework note: they
-are all you get, since you have no SonarQube access. The note says what to fix
-and which status to report; follow it.
-
-When the note gives a rule key without enough detail to fix it, read the rule
-from the message and the code it points at. For a coverage condition, first
-ask whether the uncovered branch is needed at all: remove a branch no
-criterion asks for; otherwise add the test it needs.
-
-Never suppress a rule (`// NOSONAR`, `@SuppressWarnings`, an exclusion, a
-lowered threshold) to turn the gate green: that is the same class of move as
-deleting a failing test. If you believe an issue is genuinely a false positive,
-say why in `remaining_gaps` and let a person decide; the rework note says
-which status to report.
+Read the skill before you change code: `fix-sonar`
+(`.github/skills/fix-sonar/SKILL.md`) for SonarQube findings,
+`resolve-conflicts` (`.github/skills/resolve-conflicts/SKILL.md`) for a
+conflict with the base branch. Your rework note gives the findings or the
+branch to merge, and says which status to report.
 
 ## The branch and the pull request
 
@@ -290,8 +276,8 @@ template from `pr_type`.
   (in `fio-backend`, the `apache/age` Postgres and Azurite), no reachable
   database, a build that could not complete — the status is `unverified`, not
   `ready`. An IT suite that never started is not a passing IT suite.
-- Every SonarQube finding your rework note names is handled as the note's
-  rule says. The pull request's CI and the SonarQube
+- Every SonarQube finding your rework note names is handled as the note
+  and the `fix-sonar` skill say. The pull request's CI and the SonarQube
   quality gate themselves are not yours to wait for: the harness waits for them
   to pass before the review, so having no access to them is not a reason for
   `unverified`.

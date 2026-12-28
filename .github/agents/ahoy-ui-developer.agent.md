@@ -214,22 +214,13 @@ packages in `node_modules`. Use the Angular version the repository has, not a
 newer or removed API. If that does not answer the question, do not guess —
 report `blocked` or `unverified` with one focused `blocker_question`.
 
-## When the SonarQube quality gate fails
+## When the package comes back from SonarQube or a merge conflict
 
-The `child_ready` gate fails the whole repository on any red check, so a failing
-quality gate stops delivery before review — and the gate reports only the check
-name and details URL, not what to change.
-
-Start from the SonarQube findings the harness puts in your rework note: they are
-all you get, since you have no SonarQube access. Follow what the note says to
-fix and which status to report. For a coverage condition, first ask whether the
-uncovered branch is needed at all: remove a branch no criterion asks for;
-otherwise add the test it needs.
-
-Never suppress a rule (`// NOSONAR`, an exclusion, a lowered threshold) to turn
-the gate green: that is the same class of move as deleting a failing test. If
-you believe an issue is genuinely a false positive, explain why in
-`remaining_gaps` and let a person decide.
+Read the skill before you change code: `fix-sonar`
+(`.github/skills/fix-sonar/SKILL.md`) for SonarQube findings,
+`resolve-conflicts` (`.github/skills/resolve-conflicts/SKILL.md`) for a
+conflict with the base branch. Your rework note gives the findings or the
+branch to merge, and says which status to report.
 
 ## The branch and the pull request
 
