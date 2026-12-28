@@ -49,20 +49,18 @@ questions. This file covers only what is specific to implementation.
    iterating Density, do not override Density, and fall back to
    `src/app/shared` or a new app component. If a Density component does not
    behave as it should (for example a bug), do not try to fix it.
-3. When the dispatch says the story has a design, follow its design
-   instruction, which says where the spec is: use it in the order it gives.
-   Do not call Figma: the spec is the design. What this team adds: for what
-   `density.md` does not cover, look at how this repository already uses that
-   Density component, then at the Density package in `node_modules`; map every
-   text node to a Density typography row per the `density` skill (read the
-   size, weight and transform, then use the tag Density already provides
-   rather than reproducing the look with classes). If the dispatch says there
+3. When the dispatch says the story has a design, read the
+   `build-from-design` skill (`.github/skills/build-from-design/SKILL.md`) and
+   work as it says, from the spec the dispatch points at. Do not call Figma: the
+   spec is the design. The design kit here is Density: map every text node to a
+   Density typography row per the `density` skill (read the size, weight and
+   transform, then use the tag Density already provides rather than reproducing
+   the look with classes). If the dispatch says there
    is a design and the spec is missing, report `unverified` with the reason;
    a missing frame image is not a missing spec (the dispatch says what to do).
 4. When the dispatch asks for the design check, do it as the dispatch and the
    `ahoy-design-check` skill say, which also say how to report `design_check`
    and `flow_check`; this repository starts with `npm run start:keycloak`.
-   A visual claim made from reading code is not evidence, so do not make one.
 5. Implement the assigned criteria test-first, one at a time (see "Work
    test-first"): the least code that delivers only the assigned criteria (see
    "Write the least code that does it"), with the tests named in the
@@ -109,35 +107,14 @@ production code and needed 7 focused tests in the existing test classes.
 
 ## Work test-first
 
-Use the **tdd** skill for the implementation loop, with these rules for a
-harness run. If the skill is not available in the run, these rules still
-apply; they are the part that matters.
+Read the `ahoy-tdd` skill (`.github/skills/ahoy-tdd/SKILL.md`) before you write
+code and work as it says: one criterion at a time, its test first, seen to fail,
+then the least code that makes it pass. In this repository:
 
-- **The seams are already agreed.** The skill says to confirm the seams with
-  the user before writing a test. No one answers during a harness run, and the
-  seams were agreed when a person approved the plan: they are the `test_ids`
-  in your dispatch. Work at those seams and do not ask. If an assigned test
-  cannot be written at a public interface as named, say so in
-  `remaining_gaps`; if that leaves its criterion unprovable, report `blocked`
-  with a `blocker_question`.
-- **One criterion at a time, red before green.** For each assigned criterion
-  in `test` mode: write its test under the assigned name, run it and see it
-  fail for the reason the criterion gives, write the smallest code that makes
-  it pass, and run it again. Then the next criterion. Never write all the tests
-  first and all the code after.
-- **Outside in for user-facing criteria.** The Playwright E2E is the outer
-  test: write it first and see it fail against the running app, drive the
-  components and services with unit and integration tests, and finish the
-  criterion when the E2E passes.
-- **Run the narrowest test in each cycle** — the one spec file you are working
-  on — and the full validation commands once, at the end (see "Before
-  reporting `ready`").
-- **Refactoring is not part of the loop, but it is part of the package.** Keep
-  each cycle to red, then green. Once every criterion is green, do the
-  simplification pass in "Before reporting ready", with the tests still green
-  after each change. Nobody after you will: the reviewer cannot edit code.
-- Criteria in `native_validation` or `static_absence` mode have no test to
-  write first: implement them, then run the validation their rationale names.
+- **The outer test** is the Playwright E2E against the running app, for a
+  user-facing criterion. Drive the components and services with unit and
+  integration tests.
+- **The narrowest test** in a cycle is the one spec file you are working on.
 
 ## You own all the tests
 
@@ -204,25 +181,17 @@ Read the skill before you change code: `fix-sonar`
 conflict with the base branch. Your rework note gives the findings or the
 branch to merge, and says which status to report.
 
-## The branch and the pull request
+## The pull request
 
-Commit on the branch the dispatch names. Do not push, open a pull request,
-switch branches, or rewrite history: when you stop, the harness pushes the
-branch and, for the package with `open_pr: true`, opens the pull request once
-you report `ready` or `unverified`.
+The dispatch says how to commit, what the harness pushes and opens, and how to
+write `pr_title` and `pr_body`. This team adds, in the handoff report:
 
-In the handoff report, set `pr_title` to the exact Jira summary of the story
-as plain text, copied verbatim and without rewording it: the harness puts the
-story key in front of it. Always include `pr_type`, one of `feat`, `fix`,
-`chore`, `docs`, or `refactor`, matching the kind of change: without it the
-pull request is not opened. If the dispatch names a branch, use its prefix:
-`feature/` is `feat`; `bugfix/` and `hotfix/` are `fix`; `chore/`, `docs/` and
-`refactor/` keep their name. When `open_pr: true`, also include `pr_body`: a
-concise markdown description of the approved changes and their purpose, and
-how they were verified. The harness adds a footer naming the story and the
-work package. Do not include the pull request template headings, the
-type-of-change checklist or a `Ticket:` line: the workflow renders the
-template from `pr_type`.
+- Always include `pr_type`, one of `feat`, `fix`, `chore`, `docs` or `refactor`,
+  matching the kind of change: without it the pull request is not opened. If the
+  dispatch names a branch, use its prefix: `feature/` is `feat`; `bugfix/` and
+  `hotfix/` are `fix`; `chore/`, `docs/` and `refactor/` keep their name.
+- Leave the pull request template's headings, its checklist and a `Ticket:` line
+  out of `pr_body`: the workflow renders the template from `pr_type`.
 
 ## Repository guardrails
 

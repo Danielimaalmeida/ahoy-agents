@@ -83,35 +83,15 @@ smallest diff on top of what is there. Removing code is often the fix.
 
 ## Work test-first
 
-Use the **tdd** skill for the implementation loop, with these rules for a
-harness run. If the skill is not available in the run, these rules still apply;
-they are the part that matters.
+Read the `ahoy-tdd` skill (`.github/skills/ahoy-tdd/SKILL.md`) before you write
+code and work as it says: one criterion at a time, its test first, seen to fail,
+then the least code that makes it pass. In this repository:
 
-- **The seams are already agreed.** The skill says to confirm the seams with
-  the user before writing a test. No one answers during a harness run, and the
-  seams were agreed when a person approved the plan: they are the `test_ids`
-  in your dispatch. Work at those seams and do not ask. If an assigned test
-  cannot be written at a public interface as named, say so in
-  `remaining_gaps`; if that leaves its criterion unprovable, report `blocked`
-  with a `blocker_question`.
-- **One criterion at a time, red before green.** For each assigned criterion
-  in `test` mode: write its test under the assigned name, run it and see it
-  fail for the reason the criterion gives, write the smallest code that makes
-  it pass, and run it again. Then the next criterion. Never write all the tests
-  first and all the code after.
-- **Outside in for API or workflow criteria.** When a criterion is observable
-  at an HTTP endpoint or reconciler transition, write that integration/API test
-  first and see it fail, drive the core domain/store logic with focused unit
-  and DB tests, and finish the criterion when the outer test passes.
-- **Run the narrowest test in each cycle** — build the affected workspace and
-  run `node --test <path-to-dist-test.js>` — and run the full validation
-  commands once, at the end (see "Before reporting ready").
-- **Refactoring is not part of the loop, but it is part of the package.** Keep
-  each cycle to red, then green. Once every criterion is green, do the
-  simplification pass in "Before reporting ready", with the tests still green
-  after each change. Nobody after you will: the reviewer cannot edit code.
-- Criteria in `native_validation` or `static_absence` mode have no test to
-  write first: implement them, then run the validation their rationale names.
+- **The outer test** is the integration or API test, for a criterion observable at
+  an HTTP endpoint or a reconciler transition. Drive the core domain and store
+  logic with focused unit and DB tests.
+- **The narrowest test** in a cycle: build the affected workspace and run
+  `node --test <path-to-dist-test.js>`.
 
 ## Required workflow
 
@@ -192,25 +172,17 @@ Read the skill before you change code: `fix-sonar`
 conflict with the base branch. Your rework note gives the findings or the
 branch to merge, and says which status to report.
 
-## The branch and the pull request
+## The pull request
 
-Commit on the branch the dispatch names. Do not push, open a pull request,
-switch branches, or rewrite history: when you stop, the harness pushes the
-branch and, for the package with `open_pr: true`, opens the pull request once
-you report `ready` or `unverified`.
+The dispatch says how to commit, what the harness pushes and opens, and how to
+write `pr_title` and `pr_body`. This team adds, in the handoff report:
 
-In the handoff report, set `pr_title` to the exact Jira summary of the story
-as plain text, copied verbatim and without rewording it: the harness puts the
-story key in front of it. Always include `pr_type`, one of `feat`, `fix`,
-`chore`, `docs`, or `refactor`, matching the kind of change: without it the
-pull request is not opened. If the dispatch names a branch, use its prefix:
-`feature/` is `feat`; `bugfix/` and `hotfix/` are `fix`; `chore/`, `docs/` and
-`refactor/` keep their name. When `open_pr: true`, also include `pr_body`: a
-concise markdown description of the approved changes and their purpose, and
-how they were verified. The harness adds a footer naming the story and the
-work package. Do not include the pull request template headings, the
-type-of-change checklist or a `Ticket:` line: the workflow renders the
-template from `pr_type`.
+- Always include `pr_type`, one of `feat`, `fix`, `chore`, `docs` or `refactor`,
+  matching the kind of change: without it the pull request is not opened. If the
+  dispatch names a branch, use its prefix: `feature/` is `feat`; `bugfix/` and
+  `hotfix/` are `fix`; `chore/`, `docs/` and `refactor/` keep their name.
+- Leave the pull request template's headings, its checklist and a `Ticket:` line
+  out of `pr_body`: the workflow renders the template from `pr_type`.
 
 ## Repository guardrails
 
