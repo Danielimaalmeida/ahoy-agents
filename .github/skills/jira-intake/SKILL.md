@@ -14,6 +14,6 @@ Use this skill when Captain or the Planner receives a story or bugfix key.
 4. If `specs/<STORY-ID>/state.json` does not exist yet, seed it from `knowledge/process/state.template.json` with `story_id` set and `phase: "intake"`, per `knowledge/process/state-schema.md`. If it already exists, only update `jira_url` and `title`; do not touch `phase` or any other field here — Captain owns phase transitions per `knowledge/process/delivery-phases.md`. Set `title` to the issue's Jira summary every time the snapshot is written or refreshed, so it never falls out of sync with `jira-source.md`.
 5. Report the source metadata and any retrieval failure explicitly. Do not present an incomplete or stale snapshot as authoritative.
 
-Team routing metadata: Team Name `My Team`; Feature Team `OTHER_COMPANY`.
+Team routing metadata: Team Name `The Guardians`; Feature Team `OTHER_COMPANY`.
 
 Do not write application code, create child-repository sessions, or advance to implementation planning, implementation, or later lifecycle phases.

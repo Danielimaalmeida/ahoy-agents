@@ -1,0 +1,26 @@
+# Local child-repository working copies
+workspaces/*
+!workspaces/.gitkeep
+
+# Local configuration and secrets
+.env
+.env.*
+*.env
+*.local
+**/secrets.*
+.DS_Store
+.envrc
+work/
+.playwright-mcp/
+./work/*
+__pycache__/
+.vscode/
+# `ahoy qguard` working files: the ledger of questions ever asked, and the lock
+# it shares with `ahoy answer`. Both are per-checkout, neither is state.
+specs/*/.questions-guard.json
+specs/*/questions.json.lock
+venv/
+venv/*
+.venv/
+.venv-e2e/
+.idea/*

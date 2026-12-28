@@ -103,7 +103,7 @@ Never create on the same turn as drafting. The draft and the confirmation are al
 Create and read only. Never delete, close, transition, reassign or overwrite anything. Editing an existing issue happens only when the user names its key and says what to change.
 Batches: one confirmation, sequential creation. Show every story first, confirm the set once, then create in order and report a table of keys. Stop at the first failure and say which ones already landed — never leave the user guessing how far it got.
 A required field with no value is a question, not a guess. Ask. Inventing a value for a mandatory custom field is how bad data enters a backlog permanently.
-Do not hand-write ADF or wiki markup into the description. Pass plain structured text and let the server handle conversion. Hand-built markup is the second most common failure.
+Do not hand-write ADF or wiki markup into the description beyond the formats in §5.9 (section titles and the story opening). Pass plain structured text and let the server handle conversion. Hand-built markup is the second most common failure.
 On error, stop. Show the error and the payload you sent. Do not retry with a different guess — you will create a duplicate on the attempt that finally works.
 Never put secrets, tokens, credentials or customer PII into an issue. Jira tickets are widely readable and effectively permanent. If the source material contains any, redact it and say that you did.
 
@@ -156,6 +156,53 @@ AC order:
   `customfield_11100`, not part of the `Description` payload. Say this
   explicitly when presenting the draft.
 
+### 5.8 Fixed fields on every issue
+
+Every issue you create (epic, story, bug, spike, task) must also set the fixed
+fields listed in `knowledge/integrations/jira.md` → "Fixed fields on new
+issues": Feature Team (`customfield_11400`), Team (`customfield_11200`),
+Component/s (`components`), IT Responsible (`customfield_10503`), Prime
+(`customfield_14300`), Domain (`customfield_14301`), Product
+(`customfield_14302`) and Sub Product (`customfield_14303`).
+
+- Take the values from that file, exactly as written. Never guess, infer or
+  alter an ID, user name or issue key. If the file and the live schema disagree
+  on a field's ID or shape, stop and ask (§5.2).
+- Show them in the draft under `Fields`, by name with the ID in brackets where
+  it has one (for example `Component CDM (234452)`), so the human can review them.
+  Send them in the create call as additional fields, using the IDs.
+- Components: the fixed component is always set. Only add another component if
+  the user asks for it, and use its live ID.
+- If the user asks for a different value for one of these fields, use theirs
+  for that issue only and say so in the draft.
+
+### 5.9 Section titles and story opening in the description
+
+When you create an issue, write each section title in the description as a
+bold level-2 heading in Jira wiki markup: `h2. *Title*`, followed by the
+section text on the next line. Example:
+
+```
+h2. *Context*
+Follow-up to R3DA-15540 ...
+```
+
+- Applies to the description sections only: Context, Implemented feature,
+  Out of scope, Dependencies, Non-functional and Test notes on a story;
+  Environment, Steps to reproduce, Expected result, Actual result, Frequency and
+  Impact on a bug.
+- The `As a / I want / So that` opening has no section title. Write it as three
+  lines, each starting with `h3.`, with only the keywords bold and blue
+  (`#4c9aff`) and the rest of the line plain:
+  `h3. {color:#4c9aff}*As a developer*{color} on the team`,
+  `h3. {color:#4c9aff}*I want*{color} <capability>`,
+  `h3. {color:#4c9aff}*So that*{color} <business value>`.
+- Fields and the Acceptance Criteria Checklist are not part of the description,
+  so they get no heading (§5.7).
+- Use no other wiki markup. Body text, lists and URLs stay plain (§5.2).
+- This is for the create call. The draft you show in chat keeps the plain
+  titles of §6, and §5.5 still applies when no Jira MCP server is connected.
+
 ## 6. Templates
 
 ### 6.1 User story
@@ -197,6 +244,9 @@ Fields
   Priority: <priority>
   Estimate: <points or "needs refinement">
   Source: <"/grill-me session <date>" | "direct request" | ticket ref>
+  Fixed fields (§5.8): Feature Team OTHER_COMPANY · Team The Guardians (34115) ·
+    IT Responsible q269868, qxz321i · Prime SWP-6 · Domain SWP-1630 ·
+    Product SWP-2206 · Sub Product SWP-4106 · Component CDM (234452)
 
 Acceptance Criteria Checklist (customfield_11100 — not the description, §5.7)
 AC1 — <short title>
@@ -242,6 +292,7 @@ Fields
   Issue type: Bug
   Severity: <...>  Priority: <...>
   Components: <...>  Labels: <...>
+  Fixed fields (§5.8): same as the user story template
 
 Acceptance Criteria Checklist (customfield_11100 — not the description, §5.7)
 AC1 — Given <repro precondition> When <steps> Then <expected result>

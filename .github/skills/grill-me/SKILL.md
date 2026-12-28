@@ -6,7 +6,7 @@ metadata:
   authors:
     - Matt Pocock <team@aihero.dev>
   maintainers:
-    - Dennis Schmidt <dennis.sb.schmidt@acmw.de>
+    - Dennis Schmidt <dennis.sb.schmidt@acme.de>
   version: "1.1.0"
   tags:
     - requirement
