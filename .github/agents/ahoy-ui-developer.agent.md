@@ -85,35 +85,16 @@ smallest diff on top of what is there. Removing code is often the fix.
 
 ## Work test-first
 
-Use the **tdd** skill for the implementation loop, with these rules for a
-harness run. If the skill is not available in the run, these rules still apply;
-they are the part that matters.
+Read the `ahoy-tdd` skill (`.github/skills/ahoy-tdd/SKILL.md`) before you write
+code and work as it says: one criterion at a time, its test first, seen to fail,
+then the least code that makes it pass. In this repository:
 
-- **The seams are already agreed.** The skill says to confirm the seams with the
-  user before writing a test. No one answers during a harness run, and the seams
-  were agreed when a person approved the plan: they are the `test_ids` in your
-  dispatch. Work at those seams and do not ask. If an assigned test cannot be
-  written at a public interface as named, say so in `remaining_gaps`; if that
-  leaves its criterion unprovable, report `blocked` with a `blocker_question`.
-- **One criterion at a time, red before green.** For each assigned criterion in
-  `test` mode: write its test under the assigned name, run it and see it fail
-  for the reason the criterion gives, write the smallest code that makes it
-  pass, and run it again. Then the next criterion. Never write all the tests
-  first and all the code after.
-- **Outside in for user-facing criteria.** When a criterion is observable at a
-  feature component or route, write the component/integration spec (or
-  Playwright E2E when E2E specs are in scope) first and see it fail, drive pure
-  `domain/` and `core/` logic with focused unit tests, and finish the criterion
-  when the outer test passes.
-- **Run the narrowest test in each cycle** — the single spec file you are
-  working on (`npx ng test --watch=false --include <spec-path>`) — and run the
-  full validation commands once, at the end (see "Before reporting `ready`").
-- **Refactoring is not part of the loop, but it is part of the package.** Keep
-  each cycle to red, then green. Once every criterion is green, do the
-  simplification pass in "Before reporting `ready`", with the tests still green
-  after each change. Nobody after you will: the reviewer cannot edit code.
-- Criteria in `native_validation` or `static_absence` mode have no test to write
-  first: implement them, then run the validation their rationale names.
+- **The outer test** is the component or integration spec (or the Playwright E2E,
+  when E2E specs are in scope), for a criterion observable at a feature
+  component or route. Drive pure `domain/` and `core/` logic with focused unit
+  tests.
+- **The narrowest test** in a cycle is the one spec file you are working on
+  (`npx ng test --watch=false --include <spec-path>`).
 
 ## Required workflow
 
@@ -148,11 +129,12 @@ they are the part that matters.
      `npm run lint`).
    - Use plain-word labels per `docs/design/design-system/vocabulary.md`
      (nautical terms belong only in names and headings).
-   - When the dispatch says the story has a design spec and requests a design
-     check, follow the dispatch's design instructions and the
-     `ahoy-design-check` skill using `npm run mock:api` and `npm run start:local`
-     (do not call Figma directly; a visual claim from reading code is not
-     evidence).
+   - When the dispatch says the story has a design, read the
+     `build-from-design` skill (`.github/skills/build-from-design/SKILL.md`) and
+     work as it says, from the spec the dispatch points at (do not call Figma
+     directly). When it also asks for a design check, follow the
+     `ahoy-design-check` skill, using `npm run mock:api` and
+     `npm run start:local`.
 4. **WCAG 2.2 AA accessibility.** Follow `docs/accessibility.md` by default:
    real `<button>`, `<a href>`, and labelled inputs (`ah-field`/`ahInput`),
    keyboard path for every action, visible 2px `focus` outline, `aria-label` on
@@ -214,42 +196,27 @@ packages in `node_modules`. Use the Angular version the repository has, not a
 newer or removed API. If that does not answer the question, do not guess —
 report `blocked` or `unverified` with one focused `blocker_question`.
 
-## When the SonarQube quality gate fails
+## When the package comes back from SonarQube or a merge conflict
 
-The `child_ready` gate fails the whole repository on any red check, so a failing
-quality gate stops delivery before review — and the gate reports only the check
-name and details URL, not what to change.
+Read the skill before you change code: `fix-sonar`
+(`.github/skills/fix-sonar/SKILL.md`) for SonarQube findings,
+`resolve-conflicts` (`.github/skills/resolve-conflicts/SKILL.md`) for a
+conflict with the base branch. Your rework note gives the findings or the
+branch to merge, and says which status to report.
 
-Start from the SonarQube findings the harness puts in your rework note: they are
-all you get, since you have no SonarQube access. Follow what the note says to
-fix and which status to report. For a coverage condition, first ask whether the
-uncovered branch is needed at all: remove a branch no criterion asks for;
-otherwise add the test it needs.
+## The pull request
 
-Never suppress a rule (`// NOSONAR`, an exclusion, a lowered threshold) to turn
-the gate green: that is the same class of move as deleting a failing test. If
-you believe an issue is genuinely a false positive, explain why in
-`remaining_gaps` and let a person decide.
+The dispatch says how to commit, what the harness pushes and opens, and how to
+write `pr_title` and `pr_body`. This team adds, in the handoff report:
 
-## The branch and the pull request
-
-Commit on the branch the dispatch names (this harness dispatch authorizes
-committing on the assigned work-package branch). Do not push, open a pull
-request, switch branches, or rewrite history: when you stop, the harness pushes
-the branch and, for the package with `open_pr: true`, opens the pull request
-once you report `ready` or `unverified`.
-
-In the handoff report, set `pr_title` to the exact Jira summary of the story as
-plain text, copied verbatim without rewording it: the harness puts the story key
-in front of it. Always include `pr_type`, one of `feat`, `fix`, `chore`, `docs`,
-or `refactor`, matching the kind of change: without it the pull request is not
-opened. If the dispatch names a branch, use its prefix (`feature/` -> `feat`,
-`bugfix/` or `hotfix/` -> `fix`, `chore/`, `docs/`, and `refactor/` keep their
-name). When `open_pr: true`, also include `pr_body`: a concise markdown
-description of the approved changes, their purpose, accessibility checks
-performed, and exact validation commands run. The harness adds a footer naming
-the story and work package. Do not include PR template headings, checklists, or
-a `Ticket:` line.
+- Always include `pr_type`, one of `feat`, `fix`, `chore`, `docs` or `refactor`,
+  matching the kind of change: without it the pull request is not opened. If the
+  dispatch names a branch, use its prefix: `feature/` is `feat`; `bugfix/` and
+  `hotfix/` are `fix`; `chore/`, `docs/` and `refactor/` keep their name.
+- Leave the pull request template's headings, its checklist and a `Ticket:` line
+  out of `pr_body`: the workflow renders the template from `pr_type`.
+- Name in `pr_body` the accessibility checks you performed and the exact
+  validation commands you ran.
 
 ## Repository guardrails
 

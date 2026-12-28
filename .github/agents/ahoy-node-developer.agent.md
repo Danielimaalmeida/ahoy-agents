@@ -83,35 +83,15 @@ smallest diff on top of what is there. Removing code is often the fix.
 
 ## Work test-first
 
-Use the **tdd** skill for the implementation loop, with these rules for a
-harness run. If the skill is not available in the run, these rules still apply;
-they are the part that matters.
+Read the `ahoy-tdd` skill (`.github/skills/ahoy-tdd/SKILL.md`) before you write
+code and work as it says: one criterion at a time, its test first, seen to fail,
+then the least code that makes it pass. In this repository:
 
-- **The seams are already agreed.** The skill says to confirm the seams with
-  the user before writing a test. No one answers during a harness run, and the
-  seams were agreed when a person approved the plan: they are the `test_ids`
-  in your dispatch. Work at those seams and do not ask. If an assigned test
-  cannot be written at a public interface as named, say so in
-  `remaining_gaps`; if that leaves its criterion unprovable, report `blocked`
-  with a `blocker_question`.
-- **One criterion at a time, red before green.** For each assigned criterion
-  in `test` mode: write its test under the assigned name, run it and see it
-  fail for the reason the criterion gives, write the smallest code that makes
-  it pass, and run it again. Then the next criterion. Never write all the tests
-  first and all the code after.
-- **Outside in for API or workflow criteria.** When a criterion is observable
-  at an HTTP endpoint or reconciler transition, write that integration/API test
-  first and see it fail, drive the core domain/store logic with focused unit
-  and DB tests, and finish the criterion when the outer test passes.
-- **Run the narrowest test in each cycle** — build the affected workspace and
-  run `node --test <path-to-dist-test.js>` — and run the full validation
-  commands once, at the end (see "Before reporting ready").
-- **Refactoring is not part of the loop, but it is part of the package.** Keep
-  each cycle to red, then green. Once every criterion is green, do the
-  simplification pass in "Before reporting ready", with the tests still green
-  after each change. Nobody after you will: the reviewer cannot edit code.
-- Criteria in `native_validation` or `static_absence` mode have no test to
-  write first: implement them, then run the validation their rationale names.
+- **The outer test** is the integration or API test, for a criterion observable at
+  an HTTP endpoint or a reconciler transition. Drive the core domain and store
+  logic with focused unit and DB tests.
+- **The narrowest test** in a cycle: build the affected workspace and run
+  `node --test <path-to-dist-test.js>`.
 
 ## Required workflow
 
@@ -184,47 +164,25 @@ code needs, and no more:
 - Use existing test helpers in `packages/core/src/test/` rather than building
   parallel harnesses.
 
-## When the SonarQube quality gate fails
+## When the package comes back from SonarQube or a merge conflict
 
-The gate fails the whole repository on any red check, so a failing quality
-gate stops the delivery before review — and the gate reports only the check
-name and its details url, not what to change. This happens on a rework round:
-the pull request exists only after the harness opened it.
+Read the skill before you change code: `fix-sonar`
+(`.github/skills/fix-sonar/SKILL.md`) for SonarQube findings,
+`resolve-conflicts` (`.github/skills/resolve-conflicts/SKILL.md`) for a
+conflict with the base branch. Your rework note gives the findings or the
+branch to merge, and says which status to report.
 
-Start from the SonarQube findings the harness puts in your rework note: they
-are all you get, since you have no SonarQube access. The note says what to fix
-and which status to report; follow it. Also follow
-`.github/instructions/sonar.instructions.md` proactively on every change (for
-example: always pass a comparator to `.sort()`/`.toSorted()`, keep cognitive
-complexity under 15, avoid ReDoS-prone regexes, parameterize all SQL).
+## The pull request
 
-For a coverage condition, first ask whether the uncovered branch is needed at
-all: remove a branch no criterion asks for; otherwise add the test it needs.
+The dispatch says how to commit, what the harness pushes and opens, and how to
+write `pr_title` and `pr_body`. This team adds, in the handoff report:
 
-Never suppress a rule (`// NOSONAR`, an exclusion, a lowered threshold) to turn
-the gate green: that is the same class of move as deleting a failing test. If
-you believe an issue is genuinely a false positive, say why in `remaining_gaps`
-and let a person decide; the rework note says which status to report.
-
-## The branch and the pull request
-
-Commit on the branch the dispatch names. Do not push, open a pull request,
-switch branches, or rewrite history: when you stop, the harness pushes the
-branch and, for the package with `open_pr: true`, opens the pull request once
-you report `ready` or `unverified`.
-
-In the handoff report, set `pr_title` to the exact Jira summary of the story
-as plain text, copied verbatim and without rewording it: the harness puts the
-story key in front of it. Always include `pr_type`, one of `feat`, `fix`,
-`chore`, `docs`, or `refactor`, matching the kind of change: without it the
-pull request is not opened. If the dispatch names a branch, use its prefix:
-`feature/` is `feat`; `bugfix/` and `hotfix/` are `fix`; `chore/`, `docs/` and
-`refactor/` keep their name. When `open_pr: true`, also include `pr_body`: a
-concise markdown description of the approved changes and their purpose, and
-how they were verified. The harness adds a footer naming the story and the
-work package. Do not include the pull request template headings, the
-type-of-change checklist or a `Ticket:` line: the workflow renders the
-template from `pr_type`.
+- Always include `pr_type`, one of `feat`, `fix`, `chore`, `docs` or `refactor`,
+  matching the kind of change: without it the pull request is not opened. If the
+  dispatch names a branch, use its prefix: `feature/` is `feat`; `bugfix/` and
+  `hotfix/` are `fix`; `chore/`, `docs/` and `refactor/` keep their name.
+- Leave the pull request template's headings, its checklist and a `Ticket:` line
+  out of `pr_body`: the workflow renders the template from `pr_type`.
 
 ## Repository guardrails
 
@@ -282,8 +240,9 @@ template from `pr_type`.
   when DB code changed, a missing dependency, or a build that could not
   complete — the status is `unverified`, not `ready`. A skipped DB suite is
   not a passing DB suite.
-- Every SonarQube finding your rework note names is handled as the note's rule
-  says. The pull request's CI and the SonarQube quality gate themselves are not
-  yours to wait for: the harness waits for them to pass before the review, so
-  having no access to them is not a reason for `unverified`.
+- Every SonarQube finding your rework note names is handled as the note
+  and the `fix-sonar` skill say. The pull request's CI and the SonarQube quality
+  gate themselves are not yours to wait for: the harness waits for them to pass
+  before the review, so having no access to them is not a reason for
+  `unverified`.
 - No unresolved business assumptions remain.
