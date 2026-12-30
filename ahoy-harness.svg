@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 806" role="img" aria-labelledby="ahoy-title ahoy-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="ahoy-title">Ahoy: agents do the work, Ahoy checks every step, people decide</title>
+  <desc id="ahoy-desc">A person starts a voyage from a Jira story. Ahoy checks that the ticket is ready. An agent writes the plan and asks a person when something is unclear. Ahoy checks that the plan is complete and a person approves it. Agents write the code and tests. When CI is green, an agent reviews the pull requests. Failing CI and unmet criteria go back to the build, up to a limit. When every criterion is met, a person accepts the delivery and the team merges. Agents cannot push or merge, every run and story has a budget, Ahoy halts with a reason, and every decision is on record.</desc>
+  <style>
+    text { font-family: "Plus Jakarta Sans", Inter, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .page { fill: #F4F6F8; }
+    .brand { fill: #1A64D6; }
+    .name { font-size: 32px; font-weight: 700; fill: #1B2733; }
+    .tag { font-size: 19px; fill: #55636F; }
+    .lane.people { fill: #EEE8FB; }
+    .lane.ahoy { fill: #D6E6FC; }
+    .lane.agents { fill: #DDF3F7; }
+    .lane-name { font-size: 20px; font-weight: 700; }
+    .lane-sub { font-size: 16px; fill: #3D4B59; }
+    .people-ink { fill: #4E3290; }
+    .ahoy-ink { fill: #174FA8; }
+    .agents-ink { fill: #0B5C6B; }
+    .card { fill: #FFFFFF; stroke-width: 1.5; }
+    .c-people { stroke: #B7A3E6; }
+    .c-agents { stroke: #84C6D3; }
+    .t { font-size: 18px; font-weight: 700; fill: #1B2733; text-anchor: middle; }
+    .s { font-size: 16px; fill: #3D4B59; text-anchor: middle; }
+    .l { text-anchor: start; }
+    .gate { fill: #1A64D6; }
+    .tick { fill: none; stroke: #FFFFFF; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+    .go, .ask, .back { fill: none; stroke-width: 3; }
+    .go { stroke: #1A64D6; }
+    .ask { stroke: #6B4FB3; stroke-dasharray: 2 7; stroke-linecap: round; }
+    .back { stroke: #B4530F; stroke-dasharray: 9 6; }
+    .go-head { fill: #1A64D6; }
+    .ask-head { fill: #6B4FB3; }
+    .back-head { fill: #B4530F; }
+    .back-ink { fill: #8A3D0C; font-weight: 600; }
+    .icon { fill: none; stroke: #1A64D6; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .page { fill: #0F1720; }
+      .name, .t { fill: #E6EDF3; }
+      .tag, .s, .lane-sub { fill: #B4C0CB; }
+      .lane.people { fill: #251E3D; }
+      .lane.ahoy { fill: #14305A; }
+      .lane.agents { fill: #0E3540; }
+      .people-ink { fill: #C7B5F5; }
+      .ahoy-ink { fill: #A9CBFF; }
+      .agents-ink { fill: #8FDCEA; }
+      .card { fill: #16202B; }
+      .c-people { stroke: #6C58A6; }
+      .c-agents { stroke: #2F7482; }
+      .go { stroke: #7FB0FA; }
+      .go-head { fill: #7FB0FA; }
+      .ask { stroke: #B39DF0; }
+      .ask-head { fill: #B39DF0; }
+      .back { stroke: #F3B386; }
+      .back-head { fill: #F3B386; }
+      .back-ink { fill: #F3B386; }
+      .icon { stroke: #7FB0FA; }
+    }
+  </style>
+  <defs>
+    <marker id="go" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="go-head" d="M0 0l10 5-10 5z"/></marker>
+    <marker id="ask" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ask-head" d="M0 0l10 5-10 5z"/></marker>
+    <marker id="back" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="back-head" d="M0 0l10 5-10 5z"/></marker>
+  </defs>
+
+  <rect class="page" width="1200" height="806" rx="24"/>
+
+  <!-- Name -->
+  <rect class="brand" x="32" y="28" width="60" height="60" rx="14"/>
+  <g transform="translate(44 40) scale(1.5)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></g>
+  <text class="name" x="110" y="59">Ahoy</text>
+  <text class="tag" x="110" y="86">The delivery harness that takes a Jira story to reviewed pull requests</text>
+
+  <!-- Lanes -->
+  <rect class="lane people" x="20" y="112" width="1160" height="172" rx="18"/>
+  <rect class="lane ahoy" x="20" y="296" width="1160" height="174" rx="18"/>
+  <rect class="lane agents" x="20" y="482" width="1160" height="212" rx="18"/>
+  <text class="lane-name people-ink" x="40" y="148">People decide</text>
+  <text class="lane-name ahoy-ink" x="40" y="434">Ahoy checks</text>
+  <text class="lane-sub" x="40" y="456">with fixed rules</text>
+  <text class="lane-name agents-ink" x="40" y="546">Agents work</text>
+  <text class="lane-sub" x="40" y="570">with your team’s</text>
+  <text class="lane-sub" x="40" y="591">skills and knowledge</text>
+
+  <!-- The voyage -->
+  <path class="go" marker-end="url(#go)" d="M132 264V360Q132 386 158 386H206"/>
+  <path class="go" marker-end="url(#go)" d="M261 386H268Q294 386 294 412V509"/>
+  <path class="go" marker-end="url(#go)" d="M386 514V412Q386 386 412 386H414"/>
+  <path class="go" marker-end="url(#go)" d="M469 386H502Q528 386 528 360V269"/>
+  <path class="go" marker-end="url(#go)" d="M600 264V509"/>
+  <path class="go" marker-end="url(#go)" d="M686 514V412Q686 386 712 386H726"/>
+  <path class="go" marker-end="url(#go)" d="M781 386H800Q826 386 826 412V509"/>
+  <path class="go" marker-end="url(#go)" d="M894 514V412Q894 386 920 386H934"/>
+  <path class="go" marker-end="url(#go)" d="M989 386H1022Q1048 386 1048 360V269"/>
+
+  <!-- Questions, and work that goes back -->
+  <path class="ask" marker-start="url(#ask)" marker-end="url(#ask)" d="M340 269V509"/>
+  <path class="back" d="M756 411V642"/>
+  <path class="back" marker-end="url(#back)" d="M964 411V628Q964 642 950 642H666Q652 642 652 628V611"/>
+  <text class="s back-ink" x="808" y="666">Not yet: back to the build, a few rounds at most</text>
+
+  <!-- People -->
+  <rect class="card c-people" x="40" y="172" width="184" height="92" rx="14"/>
+  <text class="t" x="132" y="214">Start a voyage</text>
+  <text class="s" x="132" y="238">from a Jira story</text>
+  <rect class="card c-people" x="248" y="172" width="184" height="92" rx="14"/>
+  <text class="t" x="340" y="204">Answer</text>
+  <text class="s" x="340" y="228">questions from</text>
+  <text class="s" x="340" y="249">the planner</text>
+  <rect class="card c-people" x="456" y="172" width="184" height="92" rx="14"/>
+  <text class="t" x="548" y="214">Approve the plan</text>
+  <text class="s" x="548" y="238">or send it back</text>
+  <rect class="card c-people" x="976" y="172" width="184" height="92" rx="14"/>
+  <text class="t" x="1068" y="204">Accept delivery</text>
+  <text class="s" x="1068" y="228">then your team</text>
+  <text class="s" x="1068" y="249">merges</text>
+
+  <!-- Gates -->
+  <circle class="gate" cx="236" cy="386" r="25"/>
+  <path class="tick" d="M226 387l7 7 14-15"/>
+  <text class="t" x="236" y="330">Ticket ready?</text>
+  <text class="s" x="236" y="351">criteria listed</text>
+  <circle class="gate" cx="444" cy="386" r="25"/>
+  <path class="tick" d="M434 387l7 7 14-15"/>
+  <text class="t" x="444" y="330">Plan complete?</text>
+  <text class="s" x="444" y="351">tests named</text>
+  <circle class="gate" cx="756" cy="386" r="25"/>
+  <path class="tick" d="M746 387l7 7 14-15"/>
+  <text class="t" x="756" y="330">CI green?</text>
+  <text class="s" x="756" y="351">tests present</text>
+  <circle class="gate" cx="964" cy="386" r="25"/>
+  <path class="tick" d="M954 387l7 7 14-15"/>
+  <text class="t" x="964" y="330">Criteria met?</text>
+  <text class="s" x="964" y="351">each one</text>
+
+  <!-- Agents -->
+  <rect class="card c-agents" x="256" y="514" width="168" height="92" rx="14"/>
+  <text class="t" x="340" y="546">Plan</text>
+  <text class="s" x="340" y="570">work packages</text>
+  <text class="s" x="340" y="591">and their tests</text>
+  <rect class="card c-agents" x="568" y="514" width="168" height="92" rx="14"/>
+  <text class="t" x="652" y="546">Build</text>
+  <text class="s" x="652" y="570">code and tests,</text>
+  <text class="s" x="652" y="591">from Figma for UI</text>
+  <rect class="card c-agents" x="776" y="514" width="168" height="92" rx="14"/>
+  <text class="t" x="860" y="546">Review</text>
+  <text class="s" x="860" y="570">every criterion,</text>
+  <text class="s" x="860" y="591">every pull request</text>
+
+  <!-- What always holds -->
+  <g class="icon" transform="translate(36 724) scale(1.5)"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+  <text class="t l" x="84" y="738">No keys</text>
+  <text class="s l" x="84" y="761">Agents can’t push or merge</text>
+  <g class="icon" transform="translate(336 724) scale(1.5)"><path d="M4 17a8.5 8.5 0 1 1 16 0M12 15l4-5"/></g>
+  <text class="t l" x="384" y="738">A budget</text>
+  <text class="s l" x="384" y="761">for every run and story</text>
+  <g class="icon" transform="translate(618 724) scale(1.5)"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10h8M4 13a8 8 0 0 0 16 0"/></g>
+  <text class="t l" x="666" y="738">Halts with a reason</text>
+  <text class="s l" x="666" y="761">and a person resumes</text>
+  <g class="icon" transform="translate(906 724) scale(1.5)"><path d="M6 3h9l4 4v14H6zM9.5 11h6M9.5 15h6"/></g>
+  <text class="t l" x="954" y="738">On record</text>
+  <text class="s l" x="954" y="761">every run and decision</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2MDhiNGJlYy1mMDM2LTQyNTctYmEyZC0xMzc2ZmIyZDlhY2IAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOlTpz8c5bCHU99W2XzNLGcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyOTgyODE2Mi0xMzczLTRmZjYtYjdjZC1iNzBiYjZmMzIzYjJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoowVjTh/Myi0Cfdgj3QivVAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg4JPQ6IqwDmoKXGu8UUThaPDWpKjm5Vgpwx2DOx9yfHykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIAkyFzf+37Ymo+M+X88uD0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHzCNxqWSWV0iWZUPys8BCrTzKpY466YR/e7aO37PhYmZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSXIZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjYwOGI0YmVjLWYwMzYtNDI1Ny1iYTJkLTEzNzZmYjJkOWFjYi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmMxNmZmNmY5LTMyOTYtNDcyYi04NDBkLTg4MjhiMDk3NDJmNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDgk9DoirAOagpca7xRROFo8NakqOblWCnDHYM7H3J8fKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggdYJavId4PFN7PWyC7IXaZ3qADAHikLtlsB46vcBUeiGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggyVfdb+ieHrIgw7kG8/2joe9m/qTD8EDPlQ09AhVZxsh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQH9lvNoW+Wvp3Yhm+0dPlniO5nbXCdM+lcG33KV6mEmbB9bV1qk7F3jYuv2iqT4tck+X4ZllbCapV5QebWVQeqQ=</c2pa:manifest></metadata></svg>

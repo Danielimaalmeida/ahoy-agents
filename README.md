@@ -2,7 +2,7 @@
 
 Shared, versioned agents and guidance for the software development team's agentic AI workflow. This repository stores agent profiles, reusable skills, repository mappings, delivery process definitions, and curated knowledge. It does **not** contain the Ahoy harness, web application, or application implementation code.
 
-![Ahoy greeting](ahoy-captain.svg)
+![How it works](ahoy-harness.svg)
 
 ## Ahoy repositories
 
@@ -24,6 +24,7 @@ For installation, running Ahoy, deployment, and runtime tests, use the documenta
   skills/                 Reusable skills loaded by agents
   copilot-instructions.md Shared operating rules
 knowledge/
+  harness-manifest.md     Map of the environment: repositories, docs, boards, processes, owners
   INDEX.md                Entry point to shared knowledge
   repositories/           Agent-to-repository mappings and local conventions
   system/                 Repository inventory and business context
@@ -31,7 +32,7 @@ knowledge/
   process/                Delivery lifecycle, phase table, and state template
 ```
 
-Start with the [knowledge index](knowledge/INDEX.md). The [repository inventory](knowledge/system/repository-inventory.md) identifies the team's repositories, and the [agent mappings](knowledge/repositories/agent-mappings.md) define specialist ownership and repository-specific conventions.
+Start with the [harness manifest](knowledge/harness-manifest.md), the map of where each repository, document, board and process is and who owns it, then the [knowledge index](knowledge/INDEX.md). The [repository inventory](knowledge/system/repository-inventory.md) identifies the team's repositories, and the [agent mappings](knowledge/repositories/agent-mappings.md) define specialist ownership and repository-specific conventions. [Delegation](knowledge/process/delegation.md) says what an agent may do alone, when it must ask, and what only a person decides.
 
 Application code, build configuration, and tests belong in their owning repositories. Those repositories' live instructions and conventions remain authoritative for implementation work.
 

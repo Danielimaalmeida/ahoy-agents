@@ -206,9 +206,11 @@ branch to merge, and says which status to report.
 
 ## The pull request
 
-The dispatch says how to commit, what the harness pushes and opens, and how to
-write `pr_title` and `pr_body`. This team adds, in the handoff report:
+The dispatch says how to commit, what the harness pushes and opens, and what
+`pr_body` holds. This team adds, in the handoff report:
 
+- Set `pr_title` to the story's Jira summary as plain text, copied verbatim
+  without rewording it: the harness puts the story key in front of it.
 - Always include `pr_type`, one of `feat`, `fix`, `chore`, `docs` or `refactor`,
   matching the kind of change: without it the pull request is not opened. If the
   dispatch names a branch, use its prefix: `feature/` is `feat`; `bugfix/` and

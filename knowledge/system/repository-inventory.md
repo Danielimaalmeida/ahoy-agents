@@ -1,7 +1,7 @@
 # R3DA Repository Inventory
 
-**Version:** 1.5
-**Reviewed:** 2026-12-21
+**Version:** 1.6
+**Reviewed:** 2026-12-29
 
 ## Purpose
 
@@ -21,6 +21,7 @@ Provide concise routing context for the active R3DA child repositories. This inv
 | `fio/fio-factory-viewer` | `https://enterprise.ghe.com/fio/fio-factory-viewer` | FV POI manager background job | `main` | `OTHER_COMPANY` | `The Guardians` |
 | `fio/fio-prisma` | `https://enterprise.ghe.com/fio/fio-prisma` | FIO Prisma importer service (Quarkus, read-only FIO database access) | `main` | `OTHER_COMPANY` | `The Guardians` |
 | `fio/fio-import-facilities` | `https://enterprise.ghe.com/fio/fio-import-facilities` | Facilities data import script | `main` | `OTHER_COMPANY` | `The Guardians` |
+| `fio/ahoy-evals` | `https://enterprise.ghe.com/fio/ahoy-evals` | Evals for the agents the Ahoy harness runs; not an Ahoy delivery target | `main` | `OTHER_COMPANY` | `The Guardians` |
 
 [^ops]: `fio-ops` is the one repository here with two working lines. Day-to-day
 TEST work is committed directly to `develop` with no pull request; INT and PROD

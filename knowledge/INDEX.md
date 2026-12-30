@@ -2,6 +2,9 @@
 
 This directory contains shared, versioned information used to plan and route development work.
 
+- [`harness-manifest.md`](harness-manifest.md) - where each repository, document, board and process is, and who owns it
+- [`process/delegation.md`](process/delegation.md) - what an agent may do alone, when it must ask, and what only a person decides
+
 Suggested areas:
 
 - `repositories/` - agent-to-repository mappings and local conventions
