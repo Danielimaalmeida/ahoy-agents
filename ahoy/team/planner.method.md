@@ -126,16 +126,33 @@ implied is built as screens that each pass their test and do not add up.
 
 The map is at most 12 steps. A longer one is usually two stories, or lists what changes no state and no role.
 
-### The contract between a flow's packages
+### API contract
 
-In a story with a flow, when one package calls what another builds or changes (a frontend its backend, a service
-another's endpoint), state the contract once, in `## API contract`, so that neither side waits for the other or
-guesses: one line per endpoint with the method and path, the role that may call it, the request and response fields
-with their types, and each error the caller handles (the status, and when). Take the paths, the casing and the error
-shape from the repository's existing endpoints. The calling package mocks exactly this and the providing package
-implements exactly this: name `API contract` in the `Constraint` of both. An endpoint that exists and does not change
-is not listed. A story with no flow, or whose packages meet at no endpoint, has no such section, and names
-`API contract` on the `None:` line.
+Whenever a story introduces, modifies or removes an API contract — an endpoint's path, HTTP method, request or
+response payload, query or path parameters, or status and error behaviour — include `## API contract`, whether or
+not the story has a `## Flow` and whether the change spans multiple packages or repositories or lives within a
+single repository. An endpoint that exists and does not change is not listed. Only when no API contract changes,
+write no `## API contract` section and name `API contract` on the `None:` line.
+
+- Write one summary bullet per added, changed or removed endpoint: HTTP method and path, the role that may call it
+  (when applicable), a short summary of what changes, and each status or error case callers handle (the status, and
+  when). Take the paths, casing and error shape from the repository's existing endpoints.
+- Beneath each endpoint whose request or response payload is added, changed or removed, show the payload change as a
+  JSON diff: add a short label when helpful (such as `Request:`, `Response 200:`, `Response 400:`) followed by a
+  fenced ```` ```diff ```` block comparing the current payload (verified against the read-only codebase: DTOs,
+  controllers, OpenAPI specs, serialisers or types — never guessed) with the new payload after implementing the
+  proposed plan.
+  - Prefix removed or old lines with `-`, added or new lines with `+`, and unchanged context lines with a single
+    leading space (` `), showing enough surrounding JSON structure so a reviewer sees where each change sits.
+  - For a brand-new endpoint payload, mark all JSON lines with `+`. For a removed endpoint or removed payload, mark
+    the removed JSON lines with `-`.
+  - Use valid JSON shape with field names and types or representative values (e.g. `"string"`, `"number"`,
+    `"open | paid"`, `null`).
+  - When an endpoint changes only status codes, authorisation or method/path with no payload change, the summary
+    bullet alone is enough.
+- When one package calls what another builds or changes (a frontend its backend, a service another's endpoint), the
+  calling package mocks exactly this contract and the providing package implements exactly this: name `API contract`
+  in the `Constraint` of both.
 
 ### Writing the plan
 
@@ -148,10 +165,10 @@ below it what the implementers and the reviewer need on top of that. Write for
 them, in that order.
 
 **Length limits.** The part above the rule is at most 70 lines of text (empty
-lines do not count), not counting the flow's steps, the API contract, the
-criteria table, pseudocode blocks and diagrams; a story with more than two
-repositories may add 15 lines for
-each further repository. Within that:
+lines do not count), not counting the flow's steps, the API contract (including
+its JSON payload diff blocks), the criteria table, pseudocode blocks and
+diagrams; a story with more than two repositories may add 15 lines for each
+further repository. Within that:
 
 - In short: at most 4 lines, and at most 4 checks.
 - Today and after: at most 8 lines.
@@ -229,8 +246,7 @@ cause of a long plan is that it says things twice.
   the story changes, at most about 25 lines, and make it valid PlantUML
   (`@startuml` to `@enduml`). It adds to the steps table and does not repeat
   it: the table says what each person does, the diagram what the components
-  do in answer. The example is under "A story with a flow adds the two
-  sections" below.
+  do in answer. The example is under "A story with a flow" below.
 
 - **Say each fact once.** Every fact has one place in the outline below.
   Anywhere else, refer to it by its id (`D2`, `AC3`, `WP1`, `R1`, `Q2`)
@@ -340,7 +356,16 @@ States of <what they act on>: <state> → <state> → <state> or <state>.
 ```
 
 ## API contract
-- `<METHOD> <path>` (<role>): `{ <request field>: <type> }`; 200 `{ <field>: <type> }`; <status> when <case>.
+- `<METHOD> <path>` (<role, if applicable>): <what changes>; <status> when <case>.
+
+<Request: / Response <status>: — for each payload added, changed or removed>
+```diff
+ {
+   "<unchanged context field>": "<type>",
+-  "<removed or old field>": "<old type or value>"
++  "<added or new field>": "<new type or value>"
+ }
+```
 
 ## Decisions
 **D1 — <the decision, in one line>.**
@@ -480,9 +505,29 @@ parent                           parent
 ```
 ````
 
-A story with a flow adds the two sections. Only when the flow is complex, as this one is (it crosses a web app, an API
-and a store), does it add a diagram under `## Flow` as well; a simple flow has none. These are from another invented
-story, in which a requester sends a discount for approval:
+A story that changes an API contract — with or without a flow, across
+repositories or within one — adds `## API contract` with a JSON payload diff
+verified against the current code:
+
+````markdown
+## API contract
+- `GET /invoices/{id}`: adds `dueDate` and replaces the `overdue` boolean with `dueStatus`; 404 when the invoice does not exist.
+
+Response 200:
+```diff
+ {
+   "id": "string",
+   "amount": "number",
+-  "overdue": "boolean"
++  "dueDate": "string (ISO-8601) | null",
++  "dueStatus": "open | overdue | paid"
+ }
+```
+````
+
+A story with a flow adds `## Flow` (and `## API contract` for every endpoint it adds, changes or removes). Only when the
+flow is complex, as this one is (it crosses a web app, an API and a store), does it add a diagram under `## Flow` as
+well; a simple flow has none. These are from another invented story, in which a requester sends a discount for approval:
 
 ````markdown
 ## Flow
@@ -521,12 +566,49 @@ Api --> Web: 200 decision
 ```
 
 ## API contract
-- `POST /discounts/{id}/submit` (requester, its own): no body; 200 `{ id: string, status: "pending" }`; 409 when it is
-  not `draft` or `rejected`.
-- `POST /discounts/{id}/decision` (approver): `{ approve: boolean, reason?: string }`; 200
-  `{ id: string, status: "approved" | "rejected", reason: string | null }`; 400 when it rejects without `reason`;
-  409 when it is not `pending`.
-- `GET /discounts?status=pending` (approver): 200 `{ items: { id: string, requester: string, amount: number }[] }`.
+- `POST /discounts/{id}/submit` (requester, its own): no request body; 200 submits the discount; 409 when it is not `draft` or `rejected`.
+
+Response 200:
+```diff
++{
++  "id": "string",
++  "status": "pending"
++}
+```
+
+- `POST /discounts/{id}/decision` (approver): approves or rejects a pending discount; 400 when it rejects without `reason`; 409 when it is not `pending`.
+
+Request:
+```diff
++{
++  "approve": "boolean",
++  "reason": "string (optional)"
++}
+```
+
+Response 200:
+```diff
++{
++  "id": "string",
++  "status": "approved | rejected",
++  "reason": "string | null"
++}
+```
+
+- `GET /discounts?status=pending` (approver): lists pending discounts.
+
+Response 200:
+```diff
++{
++  "items": [
++    {
++      "id": "string",
++      "requester": "string",
++      "amount": "number"
++    }
++  ]
++}
+```
 ````
 
 Its work packages then name their steps below the rule, `- Flow: F1, F4` for the form's and `- Flow: F1 to F4` for the
@@ -591,9 +673,14 @@ gets a test class per story.
   in full what the approver must notice.
 - A story in which more than one role acts, or what they act on changes
   state, has `## Flow`: every criterion of the flow is in a step, and no
-  state or view is a guess. Its packages that meet at an endpoint have
-  `## API contract`, named in the `Constraint` of both. (No gate checks
-  this; plan review flags criteria that read as a flow in a plan without
-  `## Flow`.)
+  state or view is a guess. (No gate checks this; plan review flags criteria
+  that read as a flow in a plan without `## Flow`.)
+- Any story that adds, changes or removes an API contract — with or without a
+  flow, across repositories or within one — has `## API contract` with a
+  summary bullet per endpoint and a fenced `diff` block showing the JSON
+  payload diff (verified against the read-only code) for every request or
+  response payload added, changed or removed; where packages meet at an
+  endpoint, both name `API contract` in their `Constraint`. Only when no API
+  contract changes is `API contract` listed on the `None:` line.
 - No criterion or test exists only to cover one item of the ticket's test
   notes; scenarios that differ only by input share a test.
